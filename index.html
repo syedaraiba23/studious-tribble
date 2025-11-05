@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrimsonCalc - Vampire-Themed Calculator</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="CrimsonCalc - An elegant vampire-themed calculator with dark gothic design. Perform mathematical calculations with style using our crimson and black themed calculator with full keyboard support.">
+    <meta name="keywords" content="vampire calculator, dark calculator, gothic calculator, crimsoncalc, mathematical tool, web calculator, HTML5 calculator, JavaScript calculator, dark theme calculator, elegant calculator, responsive calculator, keyboard calculator, percentage calculator, math app, vampire theme, gothic design, dark aesthetic">
+    <meta name="author" content="CrimsonCalc">
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="CrimsonCalc - Vampire-Themed Dark Gothic Calculator">
+    <meta property="og:description" content="Experience mathematical elegance with our vampire-themed calculator. Dark crimson design with full functionality including addition, subtraction, multiplication, division and percentages.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourdomain.com/crimsoncalc/">
+    <meta property="og:image" content="https://yourdomain.com/crimsoncalc/og-image.jpg">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="CrimsonCalc - Vampire-Themed Calculator">
+    <meta name="twitter:description" content="Dark, elegant vampire-themed calculator with full mathematical functionality and gothic aesthetics.">
+    <meta name="twitter:image" content="https://yourdomain.com/crimsoncalc/twitter-image.jpg">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://yourdomain.com/crimsoncalc/">
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "CrimsonCalc",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "description": "A dark, elegant vampire-themed calculator web application with full mathematical functionality",
+        "url": "https://yourdomain.com/crimsoncalc/",
+        "keywords": ["calculator", "vampire theme", "mathematics", "web app", "gothic design", "dark theme", "responsive", "keyboard support"],
+        "browserRequirements": "Requires JavaScript",
+        "featureList": ["Addition", "Subtraction", "Multiplication", "Division", "Percentages", "Sign Toggle", "Keyboard Support", "Dark/Light Theme"],
+        "author": {
+            "@type": "Organization",
+            "name": "CrimsonCalc"
+        },
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        }
+    }
+    </script>
+
+    <!-- Preload Resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Playfair+Display:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="calculator-container">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+
+        <div class="calculator-header">
+            <h1 class="calculator-title">CrimsonCalc</h1>
+        </div>
+
+        <div class="display-container">
+            <div class="display" id="display">
+                <div class="previous-operand" id="previousOperand"></div>
+                <div class="current-operand" id="currentOperand">0</div>
+            </div>
+        </div>
+
+        <div class="buttons-grid">
+            <!-- Row 1 -->
+            <button class="button clear" data-action="clear" aria-label="Clear">C</button>
+            <button class="button backspace" data-action="backspace" aria-label="Backspace">⌫</button>
+            <button class="button operator" data-action="percentage" aria-label="Percentage">%</button>
+            <button class="button operator" data-action="divide" aria-label="Divide">÷</button>
+
+            <!-- Row 2 -->
+            <button class="button" data-number="7" aria-label="7">7</button>
+            <button class="button" data-number="8" aria-label="8">8</button>
+            <button class="button" data-number="9" aria-label="9">9</button>
+            <button class="button operator" data-action="multiply" aria-label="Multiply">×</button>
+
+            <!-- Row 3 -->
+            <button class="button" data-number="4" aria-label="4">4</button>
+            <button class="button" data-number="5" aria-label="5">5</button>
+            <button class="button" data-number="6" aria-label="6">6</button>
+            <button class="button operator" data-action="subtract" aria-label="Subtract">−</button>
+
+            <!-- Row 4 -->
+            <button class="button" data-number="1" aria-label="1">1</button>
+            <button class="button" data-number="2" aria-label="2">2</button>
+            <button class="button" data-number="3" aria-label="3">3</button>
+            <button class="button operator" data-action="add" aria-label="Add">+</button>
+
+            <!-- Row 5 -->
+            <button class="button" data-action="signToggle" aria-label="Toggle sign">±</button>
+            <button class="button" data-number="0" aria-label="0">0</button>
+            <button class="button" data-action="decimal" aria-label="Decimal point">.</button>
+            <button class="button equals" data-action="calculate" aria-label="Equals">=</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

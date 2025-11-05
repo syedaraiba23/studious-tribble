@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Map - CrimsonCalc</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #1a0a0a;
+            --text-primary: #f0e6d6;
+            --text-secondary: #c0a080;
+            --accent-crimson: #8b0000;
+            --accent-crimson-light: #a00000;
+            --accent-silver: #e0e0e0;
+            --accent-silver-dark: #a0a0a0;
+            --shadow-glow: 0 0 10px rgba(139, 0, 0, 0.7);
+            --shadow-soft: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #f0e6d6;
+            --bg-secondary: #e0d6c6;
+            --text-primary: #1a0a0a;
+            --text-secondary: #3a2a1a;
+            --accent-crimson: #8b0000;
+            --accent-crimson-light: #a00000;
+            --accent-silver: #404040;
+            --accent-silver-dark: #202020;
+            --shadow-glow: 0 0 10px rgba(139, 0, 0, 0.5);
+            --shadow-soft: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 20px;
+            transition: var(--transition);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 1000;
+        }
+
+        .theme-toggle:hover {
+            color: var(--accent-crimson);
+            transform: scale(1.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px 0;
+            border-bottom: 2px solid var(--accent-crimson);
+        }
+
+        .title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--accent-crimson);
+            text-shadow: 0 0 5px rgba(139, 0, 0, 0.5);
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+
+        .sitemap-section {
+            background: linear-gradient(145deg, var(--bg-secondary), var(--bg-primary));
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--accent-silver-dark);
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--accent-crimson);
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--accent-silver-dark);
+            padding-bottom: 10px;
+        }
+
+        .page-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .page-item {
+            margin-bottom: 15px;
+            padding: 15px;
+            background: rgba(20, 10, 10, 0.5);
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--accent-crimson);
+            transition: var(--transition);
+        }
+
+        .page-item:hover {
+            background: rgba(139, 0, 0, 0.1);
+            border-left-color: var(--accent-crimson-light);
+            transform: translateX(5px);
+        }
+
+        .page-link {
+            color: var(--accent-silver);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .page-link:hover {
+            color: var(--accent-crimson-light);
+        }
+
+        .page-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-top: 5px;
+            line-height: 1.4;
+        }
+
+        .last-updated {
+            color: var(--accent-silver-dark);
+            font-size: 0.85rem;
+            font-style: italic;
+        }
+
+        .navigation {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--accent-silver-dark);
+        }
+
+        .nav-link {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(145deg, var(--accent-crimson), var(--accent-crimson-light));
+            color: var(--text-primary);
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            font-weight: 500;
+            transition: var(--transition);
+            margin: 0 10px;
+        }
+
+        .nav-link:hover {
+            box-shadow: var(--shadow-glow);
+            transform: translateY(-2px);
+        }
+
+        .xml-link {
+            display: inline-block;
+            padding: 8px 16px;
+            background: linear-gradient(145deg, var(--bg-secondary), var(--bg-primary));
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--accent-silver-dark);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .xml-link:hover {
+            color: var(--accent-crimson);
+            border-color: var(--accent-crimson);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 10px;
+            }
+            
+            .title {
+                font-size: 2rem;
+            }
+            
+            .sitemap-section {
+                padding: 20px;
+            }
+            
+            .nav-link {
+                display: block;
+                margin: 10px 0;
+            }
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .feature-card {
+            background: rgba(20, 10, 10, 0.5);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--accent-silver-dark);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            border-color: var(--accent-crimson);
+            transform: translateY(-5px);
+        }
+
+        .feature-title {
+            color: var(--accent-crimson);
+            font-family: 'Cinzel', serif;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+    
+    <div class="container">
+        <header class="header">
+            <h1 class="title">CrimsonCalc Site Map</h1>
+            <p class="subtitle">Navigate the dark elegance of our vampire-themed calculator</p>
+        </header>
+
+        <section class="sitemap-section">
+            <h2 class="section-title">Main Pages</h2>
+            <ul class="page-list">
+                <li class="page-item">
+                    <a href="index.html" class="page-link">CrimsonCalc Calculator</a>
+                    <p class="page-description">The main calculator application featuring a dark, elegant vampire theme with full mathematical functionality.</p>
+                    <p class="last-updated">Last updated: January 2024</p>
+                </li>
+                <li class="page-item">
+                    <a href="sitemap.html" class="page-link">Site Map (Current Page)</a>
+                    <p class="page-description">Complete overview of all pages and features available in the CrimsonCalc application.</p>
+                    <p class="last-updated">Last updated: January 2024</p>
+                </li>
+            </ul>
+        </section>
+
+        <section class="sitemap-section">
+            <h2 class="section-title">Technical Files</h2>
+            <ul class="page-list">
+                <li class="page-item">
+                    <a href="sitemap.xml" class="page-link">XML Sitemap</a>
+                    <p class="page-description">Machine-readable sitemap for search engines and web crawlers.</p>
+                </li>
+                <li class="page-item">
+                    <a href="robots.txt" class="page-link">Robots.txt</a>
+                    <p class="page-description">Instructions for web crawlers and search engine bots.</p>
+                </li>
+                <li class="page-item">
+                    <a href="README.md" class="page-link">Documentation</a>
+                    <p class="page-description">Comprehensive project documentation including features, setup instructions, and technical details.</p>
+                </li>
+            </ul>
+        </section>
+
+        <section class="sitemap-section">
+            <h2 class="section-title">Key Features</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3 class="feature-title">🎨 Vampire Theme</h3>
+                    <p>Dark crimson and silver color palette with gothic typography</p>
+                </div>
+                <div class="feature-card">
+                    <h3 class="feature-title">🧮 Full Calculator</h3>
+                    <p>Basic operations, percentages, sign toggle, and error handling</p>
+                </div>
+                <div class="feature-card">
+                    <h3 class="feature-title">🌙 Theme Toggle</h3>
+                    <p>Switch between dark and light modes with persistent preferences</p>
+                </div>
+                <div class="feature-card">
+                    <h3 class="feature-title">📱 Responsive Design</h3>
+                    <p>Optimized for desktop, tablet, and mobile devices</p>
+                </div>
+                <div class="feature-card">
+                    <h3 class="feature-title">⌨️ Keyboard Support</h3>
+                    <p>Full keyboard navigation and shortcut support</p>
+                </div>
+                <div class="feature-card">
+                    <h3 class="feature-title">♿ Accessible</h3>
+                    <p>ARIA labels, proper contrast, and screen reader friendly</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="sitemap-section">
+            <h2 class="section-title">Project Information</h2>
+            <ul class="page-list">
+                <li class="page-item">
+                    <strong>Project Name:</strong> CrimsonCalc<br>
+                    <strong>Description:</strong> Vampire-themed calculator web application<br>
+                    <strong>Technology:</strong> HTML5, CSS3, Vanilla JavaScript<br>
+                    <strong>No Dependencies:</strong> Zero external libraries or frameworks<br>
+                    <strong>License:</strong> Open Source (MIT)<br>
+                    <strong>Last Updated:</strong> January 2024
+                </li>
+            </ul>
+        </section>
+
+        <div class="navigation">
+            <a href="index.html" class="nav-link">🚀 Use CrimsonCalc</a>
+            <a href="sitemap.xml" class="xml-link">📄 View XML Sitemap</a>
+        </div>
+    </div>
+
+    <script>
+        // Theme functionality
+        function initTheme() {
+            const themeToggle = document.getElementById('themeToggle');
+            const savedTheme = localStorage.getItem('crimsonCalcTheme') || 'dark';
+            
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            updateThemeToggle(savedTheme);
+            
+            themeToggle.addEventListener('click', toggleTheme);
+        }
+        
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('crimsonCalcTheme', newTheme);
+            updateThemeToggle(newTheme);
+        }
+        
+        function updateThemeToggle(theme) {
+            const themeToggle = document.getElementById('themeToggle');
+            themeToggle.textContent = theme === 'dark' ? '🌙' : '🩸';
+        }
+        
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initTheme);
+    </script>
+</body>
+</html>
